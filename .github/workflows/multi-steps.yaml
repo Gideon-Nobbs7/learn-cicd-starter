@@ -1,0 +1,20 @@
+name: Multi-Steps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  job-1:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo 'hello from inline bash script'
+  
+  job-2:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: print('hello from python')
+        shell: python
+
+

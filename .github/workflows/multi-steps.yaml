@@ -16,5 +16,21 @@ jobs:
     steps:
       - run: print('hello from python')
         shell: python
+    
+  job-3:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo 'this run depends on job 1 and 2'
+    needs:
+      - job-1
+      - job-2
+  
+  job-4:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo 'waiting for other jobs to finish'
+    needs:
+      - job-2
+      - job-3
 
 

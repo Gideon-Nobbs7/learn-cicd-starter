@@ -1,3 +1,3 @@
 # learn-cicd-starter (Notely)
 
-This is a new repo for ci-cd
+This is a new repo for ci-cd from sidpalas

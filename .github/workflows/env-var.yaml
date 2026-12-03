@@ -1,0 +1,35 @@
+name: Environmental Variables
+
+on:
+    workflow_dispatch:
+env:
+    WORKFLOW_ENV_VAR: WORKFLOW_GLOBAL_ENV_0123456789
+
+jobs:
+    job-1:
+        runs-on: ubuntu-24.04
+        env:
+            JOB_1_ENV_VAR: JOB_1_ENV_SCOPE
+        steps:
+            - name: Inspect job 1 steps and scopes
+              env:
+                STEP_1_ENV_VAR: STEP_1_ENV_VAR
+              run: |
+                echo "WORKFLOW ENV: $WORKFLOW_ENV_VAR"
+                echo "JOB 1 ENV: $JOB_1_ENV_VAR"
+                echo "STEP ENV: $STEP_1_ENV_VAR"
+            
+            - name: Inspect job 1 steps and scopes
+              run: |
+                echo "WORKFLOW ENV: $WORKFLOW_ENV_VAR"
+                echo "JOB 1 ENV: $JOB_1_ENV_VAR"
+                echo "STEP ENV: ${STEP_1_ENV_VAR:-<UNSET>}"
+    
+    job-2:
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Inspect job 2 steps and scopes
+              run: |
+                echo "WORKFLOW ENV: $WORKFLOW_ENV_VAR"
+                echo "JOB ENV: ${JOB_1_ENV_VAR:-<UNSET>}"
+                echo "STEP ENV: ${STEP_1_ENV_VAR:-<UNSET>}"

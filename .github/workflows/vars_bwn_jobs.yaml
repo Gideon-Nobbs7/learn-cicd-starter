@@ -14,10 +14,10 @@ jobs:
               run: |
                 db_password=012345
                 foo=bar
-                echo "foo=${foo}" >> "GITHUB_OUTPUT"
+                echo "foo=${foo}" >> "$GITHUB_OUTPUT"
 
                 # job scoped env because github env runner uses a new isolated machine for every job
-                echo "DB_PASSWORD=${db_password}" >> "GITHUB_ENV"
+                echo "DB_PASSWORD=${db_password}" >> "$GITHUB_ENV"
             
             - name: Inspect values
               run: |

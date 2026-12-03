@@ -13,6 +13,6 @@ jobs:
         runs-on: ubuntu-24.04
         steps:
             - name: Run workflow on pull requests
-            - run: |
+              run: |
                 echo "=== $GITHUB_EVENT_NAME payload ==="
                 cat "$GITHUB_EVENT_PATH"

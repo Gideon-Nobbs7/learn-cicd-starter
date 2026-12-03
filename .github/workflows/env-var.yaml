@@ -1,6 +1,8 @@
 name: Environmental Variables
 
 on:
+    push:
+        branches: [main]
     workflow_dispatch:
 env:
     WORKFLOW_ENV_VAR: WORKFLOW_GLOBAL_ENV_0123456789

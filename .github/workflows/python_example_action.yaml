@@ -1,7 +1,7 @@
 name: Python Example Action
 
 on:
-    workflow_dispatch
+    workflow_dispatch:
 
 jobs:
     run-python-script:
@@ -17,7 +17,8 @@ jobs:
             
             - name: Linting and formatting
               uses: astral-sh/ruff-action@v4.1.0
-              run: ruff check --fix
+              with:
+                args: 'check --fix'
             
             - name: Run script
               run: python answer.py

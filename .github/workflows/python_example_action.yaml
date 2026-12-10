@@ -1,0 +1,24 @@
+name: Python Example Action
+
+on:
+    workflow_dispatch
+
+jobs:
+    run-python-script:
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout code
+              uses: action/checkout@v7
+              
+            - name: Setup python
+              uses: action/setup-python@v7
+              with:
+                python-version: '3.13'
+            
+            - name: Linting and formatting
+              uses: astral-sh/ruff-action@v4.1.0
+              run: ruff check --fix
+            
+            - name: Run script
+              run: python answer.py
+            
